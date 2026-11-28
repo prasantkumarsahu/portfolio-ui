@@ -46,6 +46,11 @@ export const navSections = [
     { name: "Contact", id: "contact" },
 ] as const;
 
+/** Sites of their own, linked after the sections (they open in a new tab) */
+export const navLinks = [
+    { name: "Kalinga", href: "https://kalinga-lang.prasantkumarsahu.com", label: "Kalinga programming language website" },
+] as const;
+
 export type ContactChannel = {
     label: string;
     value: string;

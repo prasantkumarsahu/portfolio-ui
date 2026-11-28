@@ -1,5 +1,7 @@
 ---
-import { navSections } from "../../data/site";
+import { ArrowUpRight } from "@lucide/astro";
+import { navLinks, navSections } from "../../data/site";
+import KalingaLogo from "../ui/KalingaLogo.astro";
 
 interface Props {
     class?: string;
@@ -9,7 +11,7 @@ const { class: className = "" } = Astro.props;
 ---
 
 <nav aria-label="Sections" class={className}>
-    <ul class="flex justify-between gap-3 text-sm text-muted sm:gap-8 md:justify-start md:gap-6 lg:gap-8">
+    <ul class="flex justify-between gap-2 text-sm text-muted sm:gap-8 md:justify-start md:gap-6 lg:gap-8">
         {
             navSections.map((section) => (
                 <li>
@@ -19,6 +21,23 @@ const { class: className = "" } = Astro.props;
                         class="relative inline-block py-1 transition-colors duration-300 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-out hover:text-ink hover:after:scale-x-100 aria-current:text-ink aria-current:after:scale-x-100"
                     >
                         {section.name}
+                    </a>
+                </li>
+            ))
+        }
+        {
+            navLinks.map((link) => (
+                <li>
+                    <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="group/ext relative inline-flex items-center gap-1.5 py-1 transition-colors duration-300 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-out hover:text-ink hover:after:scale-x-100"
+                    >
+                        <KalingaLogo size={14} />
+                        {link.name}
+                        <ArrowUpRight size={12} class="hidden transition-transform duration-300 group-hover/ext:-translate-y-0.5 group-hover/ext:translate-x-0.5 sm:block" aria-hidden="true" />
+                        <span class="sr-only">: {link.label} (opens in a new tab)</span>
                     </a>
                 </li>
             ))
