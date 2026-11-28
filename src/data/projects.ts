@@ -16,6 +16,8 @@ export type Project = {
     href?: string;
     /** Defaults to "View project" */
     linkLabel?: string;
+    /** Source code, linked under the main link when `href` is a project website */
+    repo?: string;
     preview: ProjectPreview;
     /** Spans the full grid width with a side-by-side layout */
     featured?: boolean;
@@ -105,13 +107,14 @@ export const projects: Project[] = [
         category: "Personal project · Language design",
         title: "Kalinga programming language",
         summary:
-            "A small “Rust++”: simple syntax with classes, inheritance and interfaces, compiled to native code through Rust.",
-        tags: ["Rust", "Compilers", "LSP", "Package manager"],
+            "A small “Rust++”: simple syntax with classes, inheritance and interfaces, compiled to native code through Rust, or to JavaScript for web pages. Its website, docs and search are built with Kalinga itself.",
+        tags: ["Rust", "Compilers", "JavaScript", "LSP", "Package manager"],
         filters: ["Rust"],
         highlight: "Native speed, no null, no unsafe",
-        context: "compiles .kl → Rust → rustc -O",
-        href: "https://github.com/prasantkumarsahu/kalinga-lang",
-        linkLabel: "View on GitHub",
+        context: "compiles .kl → Rust or JavaScript",
+        href: "https://kalinga-lang.prasantkumarsahu.com",
+        linkLabel: "Visit the website",
+        repo: "https://github.com/prasantkumarsahu/kalinga-lang",
         preview: "compiler",
         featured: true,
     },

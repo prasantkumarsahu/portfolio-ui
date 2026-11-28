@@ -1,4 +1,5 @@
 ---
+import KalingaLogo from "../ui/KalingaLogo.astro";
 import {
     ArrowRight,
     ArrowUpRight,
@@ -90,7 +91,7 @@ const box = "rounded-lg border border-line bg-surface";
         kind === "compiler" && (
             <>
                 <div class="flex items-center justify-between">
-                    <span class={label}>Compiler / Pipeline</span>
+                    <span class:list={[label, "flex items-center gap-2"]}><KalingaLogo />Compiler / Pipeline</span>
                     <span class="font-mono text-[10px] text-muted">kalinga build</span>
                 </div>
                 {/* Keep everything inside <pre> on one line: whitespace there renders literally */}
