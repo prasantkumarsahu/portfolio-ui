@@ -20,17 +20,17 @@ export default function Header() {
                 className="scroll-progress pointer-events-none absolute inset-x-0 bottom-0 hidden h-px bg-accent md:block"
                 aria-hidden="true"
             />
-            <Container className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-5 py-5 sm:gap-y-6 sm:py-6 md:flex md:justify-between md:gap-6">
+            <Container className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-5 py-5 sm:gap-y-6 sm:py-6 min-[56rem]:flex min-[56rem]:justify-between min-[56rem]:gap-3 lg:gap-6">
                 <Link href="/" className="flex items-baseline gap-3 whitespace-nowrap">
                     <span className="font-semibold text-ink">{site.name}</span>
-                    <span className="hidden text-[11px] text-muted lg:inline">/ Portfolio</span>
+                    <span className="hidden text-[11px] text-muted xl:inline">/ Portfolio</span>
                 </Link>
 
                 <Nav className="col-span-2 row-start-2" />
 
                 <p className="row-start-3 text-xs whitespace-nowrap text-muted uppercase md:hidden">Portfolio / {year}</p>
 
-                <div className="contents md:flex md:items-center md:gap-3">
+                <div className="contents md:col-start-2 md:row-start-1 md:flex md:items-center md:gap-3">
                     <div className="col-start-2 row-start-1 flex items-center gap-2 justify-self-end">
                         <ThemeToggle />
                         <AccountMenu />

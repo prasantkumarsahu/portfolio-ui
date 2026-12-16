@@ -44,7 +44,7 @@ export const navPages = [
     { name: "Projects", href: "/projects" },
     { name: "Experience", href: "/experience" },
     { name: "Skills", href: "/skills" },
-    { name: "Blog", href: "/blog" },
+    { name: "Blogs", href: "/blogs" },
     { name: "Contact", href: "/contact" },
 ] as const;
 

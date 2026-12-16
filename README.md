@@ -9,12 +9,12 @@ at `api.prasantkumarsahu.com`.
 
 ## Stack
 
-- **Next.js 16** (App Router, Turbopack): every page is prerendered; the home page's
+- **Next.js 16** (App Router, Turbopack): portfolio pages are prerendered and blog pages load on request; the home page's
   GitHub activity refreshes daily
 - **Tailwind CSS 4**: design tokens in `src/app/globals.css`, light and dark themes
 - **Supabase Auth**: visitor sign-in with GitHub, Google, or email and password
 - **Vercel AI SDK** (`@ai-sdk/react`): the chat panel, streaming answers from the API
-- **unified + Shiki**: Markdown blog posts with highlighted code; **feed**: RSS
+- **Tiptap, Shiki, Mermaid and KaTeX** for technical articles; **feed**: RSS
 - **zod**: post front matter; **Vitest**: unit tests
 
 ```
@@ -32,7 +32,10 @@ Browser ──────────────── static pages ◀── 
 | `/projects`, `/projects/[slug]` | All projects with filters; one page per project in `src/data/projects.ts` |
 | `/experience` | Roles and certifications |
 | `/skills` | Skills and the AI work used in production |
-| `/blog`, `/blog/[slug]` | Posts from `src/content/blog/`, with likes and comments |
+| `/blogs`, `/blogs/[slug]` | Personal posts with likes and comments |
+| `/community`, `/community/[slug]` | Approved authors’ posts |
+| `/author/[id]` | Author and published articles |
+| `/dashboard` | Author requests, editing, publishing, moderation and analytics |
 | `/contact` | Contact details and a form that goes to my inbox |
 | `/inbox` | Messages from the contact form (owner only, enforced by the API) |
 | `/rss.xml`, `/sitemap.xml`, `/robots.txt`, `/og.png` | Feed, SEO files and the social card |
@@ -44,10 +47,18 @@ Everything on the site lives in `src/data/`: `site.ts` (name, availability, cont
 `projects.ts`, `experience.ts`, `skills.ts` and `ai.ts`. The assistant's knowledge is built
 from the same files (`src/lib/profile.ts`), so editing the data updates both.
 
-Blog posts are Markdown files in `src/content/blog/`; the file name is the URL. Each starts
-with front matter (`title`, `description`, `pubDate`, optional `updatedDate` and `tags`).
-Set `draft: true` to keep a post out of the built site, feed and sitemap; drafts still show
-in `npm run dev`, marked as drafts.
+The API stores articles and private drafts. Configure the API and apply its publishing
+migration before deploying this UI. Set `NEXT_PUBLIC_API_URL` to an address reachable
+from both Next.js and the browser. Set `SITE_URL` for canonical links, RSS and the sitemap.
+
+On an empty account, open `/dashboard` as the site owner and select **Import original Markdown draft** once
+to copy the legacy chatbot article into a private draft. Review references to Astro and
+the old chat route before publishing. The original Markdown file remains unchanged.
+Personal articles appear in RSS. Both sections appear in the sitemap.
+
+Use the toolbar or type a slash on an empty line to choose a block. Use **Preview**
+to render Mermaid diagrams, KaTeX equations and highlighted code. **Save draft**
+keeps edits private until **Publish changes**. Upload JPEG or PNG images up to 3 MB.
 
 ## Visitor accounts
 

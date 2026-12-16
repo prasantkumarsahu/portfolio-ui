@@ -339,7 +339,7 @@
     }
 }
 
-/* Blog post body: the Markdown rendered by app/blog/[slug]/page.tsx */
+/* Article body rendered by app/blogs/[slug]/page.tsx */
 @layer components {
     .prose-post {
         color: var(--ink);
@@ -459,4 +459,122 @@
             font-weight: 500;
         }
     }
+}
+
+.tools {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:.875rem}
+.tools :is(button,a,select),.field {background:var(--surface);border:1px solid var(--line);border-radius:.625rem;padding:.5rem .8rem;color:var(--ink)}
+.tools :is(button,a,select):hover,.tools [aria-pressed=true],.field:focus {color:var(--accent-ink);border-color:var(--accent)}
+.tools button:disabled {opacity:.5}
+.tools button,.prose-post summary {cursor:pointer}
+.field {width:100%;min-width:0;padding:.85rem}
+.prose-post {overflow-wrap:anywhere}
+.prose-post :is(aside,details),.prose-post [data-box] {padding:1rem;border-left:3px solid var(--accent);background:var(--subtle);margin-block:1rem}
+.prose-post [data-box=fold]::before {content:"▸ " attr(label);font-weight:bold}
+.prose-post :is(td,th) {border:1px solid var(--line);padding:.5rem}
+.prose-post table {width:100%}
+.prose-post figcaption {font-size:.85rem;color:var(--muted)}
+.prose-post :is(h2,h3,h4) {scroll-margin-top:6rem}
+.prose-post svg {max-width:100%;height:auto}
+.prose-post svg :is(rect,polygon,circle,path){stroke:currentColor}
+.prose-post svg :is(rect,polygon,circle){fill:var(--surface)}
+.prose-post svg text {fill:currentColor}
+.tools > * {min-width:0}
+.prose-post :is(pre,table) {max-width:100%;overflow-x:auto}
+.tools, .field, .prose-post {overflow-wrap:anywhere}
+.prose-post svg path.flowchart-link {fill:none}
+.prose-post svg marker path {fill:currentColor}
+
+.reader-actions {
+    position: relative;
+    display: flex;
+    gap: .5rem;
+    flex-shrink: 0;
+}
+.reader-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    padding: .5rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    font-size: .875rem;
+    cursor: pointer;
+}
+.reader-actions button:hover {
+    background: var(--subtle);
+    color: var(--accent-ink);
+}
+.reader-actions [role=status]:not(:empty) {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    font-size: .75rem;
+    color: var(--muted);
+    width: max-content;
+    max-width: 16rem;
+}
+.article-index {
+    background: color-mix(in oklab, var(--subtle) 55%, var(--bg));
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    padding-inline: clamp(1rem, 3vw, 1.5rem);
+    font-size: .9375rem;
+}
+.article-index summary {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    font-weight: 600;
+    padding-block: 1rem;
+    cursor: pointer;
+    list-style: none;
+}
+.article-index summary::-webkit-details-marker { display: none; }
+.article-index details[open] .index-chevron { transform: rotate(180deg); }
+.article-index ol {
+    display: grid;
+    column-gap: 1.5rem;
+    border-top: 1px solid var(--line);
+    padding-block: .625rem .875rem;
+}
+.article-index a {
+    display: flex;
+    align-items: baseline;
+    gap: .875rem;
+    padding-block: .55rem;
+    line-height: 1.45;
+}
+.article-index a span {
+    color: var(--accent-ink);
+    font-family: var(--font-jetbrains-mono), monospace;
+    font-size: .75rem;
+}
+.article-index a:hover, .article-index a:focus-visible { color: var(--accent-ink); }
+#reading :is(h2,h3,h4) { scroll-margin-top: 9rem; }
+#reading > :first-child { margin-top: 0; }
+
+.blog-feeds {
+    display: flex;
+    gap: clamp(.9rem, 4vw, 2rem);
+    border-bottom: 1px solid var(--line);
+    font-size: clamp(.8rem, 3.4vw, .9375rem);
+    font-weight: 500;
+}
+.blog-feeds :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding-block: .875rem;
+    margin-bottom: -1px;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+}
+.blog-feeds :is(a, button):hover { color: var(--ink); }
+.blog-feeds :is([aria-current], [aria-pressed=true]) {
+    border-color: var(--accent);
+    color: var(--accent-ink);
 }

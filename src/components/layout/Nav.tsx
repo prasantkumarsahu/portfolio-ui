@@ -11,11 +11,12 @@ const underline =
 
 export default function Nav({ className }: { className?: string }) {
     const path = usePathname().replace(/\/$/, "");
-    const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+    const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`) ||
+        (href === "/blogs" && ["/community", "/author", "/dashboard"].includes("/" + path.split("/")[1]));
 
     return (
         <nav aria-label="Main" className={className}>
-            <ul className="flex justify-between gap-2 text-sm text-muted sm:gap-8 md:justify-start md:gap-6 lg:gap-8">
+            <ul className="grid grid-cols-3 gap-3 text-sm text-muted sm:flex sm:flex-wrap sm:justify-between min-[56rem]:justify-start min-[56rem]:text-[13px] lg:text-sm lg:gap-4 xl:gap-8">
                 {navPages.map((page) => (
                     <li key={page.href}>
                         <Link

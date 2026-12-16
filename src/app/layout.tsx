@@ -30,7 +30,7 @@ export const metadata: Metadata = {
         ],
         apple: "/apple-touch-icon.png",
     },
-    alternates: { types: { "application/rss+xml": [{ url: "/rss.xml", title: `Blog · ${site.name}` }] } },
+    alternates: { types: { "application/rss+xml": [{ url: "/rss.xml", title: `Blogs · ${site.name}` }] } },
 };
 
 export const viewport: Viewport = {
@@ -57,7 +57,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <head>
                 <script dangerouslySetInnerHTML={{ __html: themeScript }} />
             </head>
-            <body id="top">
+            <body id="top" className="flex min-h-dvh flex-col">
                 <a
                     href="#main"
                     className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm"
@@ -66,7 +66,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 </a>
                 <AuthProvider>
                     <Header />
-                    <main id="main">{children}</main>
+                    <main id="main" className="flex-1">{children}</main>
                     <Footer />
                     <ResumeDialog />
                     <ChatPanel />

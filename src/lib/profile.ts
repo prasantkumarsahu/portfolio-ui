@@ -70,6 +70,6 @@ export function buildProfile(): string {
         list(certifications.map((cert) => `${cert.name} (${cert.issuer})`)),
         "",
         "## Pages on this site",
-        "/ (home), /projects, /experience, /skills, /blog, /contact",
+        "/ (home), /projects, /experience, /skills, /blogs, /community, /contact",
     ].join("\n");
 }

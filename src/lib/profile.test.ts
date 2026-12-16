@@ -18,7 +18,7 @@ describe("buildProfile", () => {
     });
 
     it("lists the blog among the site's pages", () => {
-        expect(profile).toContain("/blog");
+        expect(profile).toContain("/blogs");
     });
 
     it("includes availability and contact details", () => {
