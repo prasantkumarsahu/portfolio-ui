@@ -14,8 +14,6 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@ai-sdk/google": "^4.0.141",
-    "@ai-sdk/provider": "^4.0.41",
     "@ai-sdk/react": "^4.0.203",
     "@shikijs/rehype": "^4.6.1",
     "@supabase/ssr": "^0.12.7",

@@ -1,4 +1,4 @@
-/** Limits shared by the chat panel (input UI) and the chat API (validation). */
+/** Limits shared by the chat panel and the API (app/chat/limits.py in portfolio-api). */
 export const CHAT_LIMITS = {
     /** Characters in one visitor message */
     maxMessageChars: 500,

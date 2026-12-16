@@ -7,10 +7,6 @@ const nextConfig: NextConfig = {
             "*.css": { loaders: ["@tailwindcss/turbopack"] },
         },
     },
-    // Old Astro-era URLs that may be bookmarked or indexed
-    async redirects() {
-        return [{ source: "/sitemap.xml.ts", destination: "/sitemap.xml", permanent: true }];
-    },
 };
 
 export default nextConfig;

@@ -7,7 +7,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, 
 import { contactChannels, site } from "../../data/site";
 import { CHAT_LIMITS } from "../../lib/chat/limits";
 import { onChatOpen } from "../../lib/chat/launcher";
-import { API_URL } from "../../lib/api";
+import { API_URL, api } from "../../lib/api";
+import { useAuth } from "../account/AuthProvider";
 import { ChatMarkdown } from "./ChatMarkdown";
 import { loadMessages, saveMessages } from "./storage";
 
@@ -32,7 +33,19 @@ export default function ChatPanel() {
     const endRef = useRef<HTMLDivElement>(null);
     const [input, setInput] = useState("");
 
-    const transport = useMemo(() => new DefaultChatTransport({ api: `${API_URL}/chat` }), []);
+    const { account, token } = useAuth();
+    // Signed-in visitors send their token, so the API saves the conversation for them
+    const transport = useMemo(
+        () =>
+            new DefaultChatTransport({
+                api: `${API_URL}/chat`,
+                headers: async (): Promise<Record<string, string>> => {
+                    const auth = await token();
+                    return auth ? { Authorization: `Bearer ${auth}` } : {};
+                },
+            }),
+        [token],
+    );
     const initialMessages = useMemo(loadMessages, []);
     const { messages, sendMessage, status, stop, error, clearError, setMessages, regenerate } = useChat({
         transport,
@@ -81,6 +94,25 @@ export default function ChatPanel() {
 
     useEffect(() => saveMessages(messages), [messages]);
 
+    // On sign-in, bring back the visitor's last saved conversation if this tab has none
+    const messageCount = useRef(messages.length);
+    messageCount.current = messages.length;
+    useEffect(() => {
+        if (!account) return;
+        let cancelled = false;
+        (async () => {
+            try {
+                const saved = await api<{ messages: UIMessage[] }>("/chat/history", { token: await token() });
+                if (!cancelled && messageCount.current === 0 && saved.messages.length) setMessages(saved.messages);
+            } catch {
+                // Not available: the chat starts fresh
+            }
+        })();
+        return () => {
+            cancelled = true;
+        };
+    }, [account, token, setMessages]);
+
     // Keep the newest message in view while answers stream in
     useEffect(() => {
         endRef.current?.scrollIntoView({ block: "end" });
@@ -103,6 +135,8 @@ export default function ChatPanel() {
         clearError();
         setMessages([]);
         inputRef.current?.focus();
+        // Starting over also forgets the saved copy
+        if (account) void token().then((auth) => api("/chat/history", { method: "DELETE", token: auth }).catch(() => {}));
     };
 
     const close = () => dialogRef.current?.close();

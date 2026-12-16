@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import type { ReactNode } from "react";
+import AuthProvider from "@/components/account/AuthProvider";
 import ChatPanel from "@/components/chat/ChatPanel";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
@@ -63,12 +64,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 >
                     Skip to content
                 </a>
-                <Header />
-                <main id="main">{children}</main>
-                <Footer />
-                <ResumeDialog />
-                <ChatPanel />
-                <PageEffects />
+                <AuthProvider>
+                    <Header />
+                    <main id="main">{children}</main>
+                    <Footer />
+                    <ResumeDialog />
+                    <ChatPanel />
+                    <PageEffects />
+                </AuthProvider>
                 <JsonLd data={personJsonLd(site.title, site.description, "/", profile.src)} />
                 <Analytics />
             </body>
