@@ -30,7 +30,7 @@ const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",
     "User-Agent": "portfolio-build",
     // Optional: raises the API rate limit on shared build machines
-    ...(import.meta.env.GITHUB_TOKEN ? { Authorization: `Bearer ${import.meta.env.GITHUB_TOKEN}` } : {}),
+    ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),
 };
 
 async function getText(url: string) {

@@ -1,16 +1,18 @@
 // Page-wide interaction motion: scroll reveal, header scroll state and the card
-// spotlight. Styles live in global.css.
+// spotlight. Styles live in app/globals.css. PageEffects runs these after every
+// navigation; each element is set up once.
 
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export const prefersReducedMotion = () => reducedMotion.matches;
+export const prefersReducedMotion = reducedMotion;
 
-function initReveal() {
-    const targets = document.querySelectorAll<HTMLElement>("[data-reveal]");
+/** Reveals [data-reveal] elements as they scroll into view. Returns a cleanup. */
+export function initReveal(): () => void {
+    const targets = [...document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-visible)")];
 
-    if (!("IntersectionObserver" in window) || prefersReducedMotion()) {
+    if (!("IntersectionObserver" in window) || reducedMotion()) {
         targets.forEach((el) => el.classList.add("is-visible"));
-        return;
+        return () => {};
     }
 
     const observer = new IntersectionObserver(
@@ -25,21 +27,26 @@ function initReveal() {
     );
 
     targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
 }
 
-function initHeader() {
+/** Marks the header once the page has scrolled. Returns a cleanup. */
+export function initHeader(): () => void {
     const header = document.querySelector<HTMLElement>("[data-header]");
-    if (!header) return;
+    if (!header) return () => {};
 
     const update = () => header.toggleAttribute("data-scrolled", window.scrollY > 8);
     update();
     window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
 }
 
-function initSpotlight() {
+/** Cards with [data-spotlight] follow the pointer with a soft highlight. */
+export function initSpotlight() {
     if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
-    document.querySelectorAll<HTMLElement>("[data-spotlight]").forEach((card) => {
+    document.querySelectorAll<HTMLElement>("[data-spotlight]:not([data-spotlight-ready])").forEach((card) => {
+        card.dataset.spotlightReady = "";
         card.addEventListener("pointermove", (event) => {
             const rect = card.getBoundingClientRect();
             card.style.setProperty("--spot-x", `${event.clientX - rect.left}px`);
@@ -50,7 +57,7 @@ function initSpotlight() {
 
 /** Fade-and-rise a list of elements in, staggered (used when filters or tabs change). */
 export function staggerIn(elements: Iterable<Element>, step = 50) {
-    if (prefersReducedMotion()) return;
+    if (reducedMotion()) return;
 
     let i = 0;
     for (const el of elements) {
@@ -63,7 +70,3 @@ export function staggerIn(elements: Iterable<Element>, step = 50) {
         );
     }
 }
-
-initReveal();
-initHeader();
-initSpotlight();
