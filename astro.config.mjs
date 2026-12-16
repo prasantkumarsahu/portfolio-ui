@@ -17,7 +17,8 @@ export default defineConfig({
   // Pages are prerendered; only routes with `prerender = false` (the chat API) run as
   // Vercel Functions.
   output: 'static',
-  adapter: vercel({ maxDuration: 30 }),
+  // The chat may retry on a backup model when Gemini is overloaded; leave room for that
+  adapter: vercel({ maxDuration: 60 }),
   integrations: [react()],
   env: {
     schema: {
