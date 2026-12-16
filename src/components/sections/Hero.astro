@@ -1,5 +1,5 @@
 ---
-import { ArrowDown, Download, FileText, MapPin } from "@lucide/astro";
+import { ArrowRight, Download, FileText, MapPin } from "@lucide/astro";
 import { Image } from "astro:assets";
 import dotRow from "../../assets/dot-row.svg";
 import profile from "../../assets/profile.jpg";
@@ -52,7 +52,7 @@ import Container from "../ui/Container.astro";
                         {site.eyebrow}
                     </p>
                     <a
-                        href="/#contact"
+                        href="/contact"
                         class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-xs text-ink transition-colors duration-300 hover:border-emerald-500/50"
                     >
                         <span
@@ -87,11 +87,11 @@ import Container from "../ui/Container.astro";
                         class="flex flex-wrap gap-3 pt-2 motion-safe:animate-fade-up"
                         style="animation-delay: 280ms"
                     >
-                        <Button href="#projects" variant="primary" size="lg">
+                        <Button href="/projects" variant="primary" size="lg">
                             View projects
-                            <ArrowDown
+                            <ArrowRight
                                 size={16}
-                                class="transition-transform duration-300 group-hover/btn:translate-y-0.5"
+                                class="transition-transform duration-300 group-hover/btn:translate-x-0.5"
                             />
                         </Button>
                         <Button href={site.resumeUrl} size="lg" data-resume-open>

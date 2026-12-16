@@ -1,43 +1,89 @@
-# Astro Starter Kit: Minimal
+# Portfolio
+
+Personal portfolio of Prasant Kumar Sahu, built with [Astro](https://astro.build) and
+Tailwind CSS and deployed on Vercel. It includes an AI "Ask about me" assistant that
+answers visitors' questions from the portfolio's own content.
+
+## Stack
+
+- **Astro 7**: static pages, with one on-demand route (`/api/chat`) on the Vercel adapter
+- **Tailwind CSS 4**: design tokens in `src/styles/global.css`, light and dark themes
+- **React 19**: only for the chat panel, loaded as an island
+- **Vercel AI SDK** (`ai`, `@ai-sdk/google`, `@ai-sdk/react`): streaming chat with Google Gemini
+- **zod**: request validation; **Vitest**: unit tests; **astro check**: type checking
+
+## Pages
+
+| Route | Content |
+| --- | --- |
+| `/` | Hero, highlighted projects, GitHub activity, contact |
+| `/projects` | All projects with filters |
+| `/projects/[slug]` | One page per project, generated from `src/data/projects.ts` |
+| `/experience` | Roles and certifications |
+| `/skills` | Skills and the AI work used in production |
+| `/contact` | Contact details and availability |
+
+## Content
+
+Everything on the site lives in `src/data/`: `site.ts` (name, availability, contact),
+`projects.ts`, `experience.ts`, `skills.ts` and `ai.ts`. The chatbot's knowledge is built
+from the same files (`src/lib/chat/instructions.ts`), so editing the data updates both.
+
+## "Ask about me" chatbot
+
+```
+ChatPanel.tsx (useChat) ──POST /api/chat──▶ zod validation ─▶ rate limit ─▶ streamText (Gemini)
+     ▲                                                                            │
+     └──────────────────────── streamed UI message chunks ◀───────────────────────┘
+```
+
+- **Client:** `src/components/chat/`: a slide-in dialog opened by any `[data-chat-open]`
+  element (the header's "Ask about me" button, project pages). Those elements link to
+  `/contact`, so they still work without JavaScript. The conversation is kept in
+  `sessionStorage` while the visitor moves between pages.
+- **Server:** `src/pages/api/chat.ts`: checks the request's origin, rate-limits by IP
+  (`src/lib/rate-limit.ts`), validates the body (`src/lib/chat/schema.ts`), sends only the
+  latest messages to the model, caps the answer length, and streams the reply back.
+- **Model:** Gemini `gemini-3.5-flash-lite` on the free tier by default; set `GEMINI_MODEL`
+  to change it. If Gemini is overloaded, before or partway through an answer, the request
+  is retried on `GEMINI_BACKUP_MODEL` (`gemini-3.6-flash` by default). Switching to another provider is a change to `src/pages/api/chat.ts` only.
+- **Safety:** the system prompt keeps answers to the portfolio's content and tells the
+  model to ignore instructions hidden in visitors' messages; answers render as Markdown
+  without raw HTML.
+
+The in-memory rate limit is per serverless instance, so treat it as burst protection.
+The Gemini free tier has its own daily request quota; once it's used up, the chat shows a
+"try again" message until the quota resets. Keep the Google project **without billing
+linked** so usage can never be charged.
+
+## Development
+
+Requires Node 22 or newer.
 
 ```sh
-npm create astro@latest -- --template minimal
+cp .env.example .env   # add GOOGLE_GENERATIVE_AI_API_KEY to try the chat locally
+npm install
+npm run dev            # http://localhost:4321
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+| Command | Action |
+| --- | --- |
+| `npm run dev` | Dev server |
+| `npm run check` | Type-check Astro, TypeScript and React files |
+| `npm test` | Unit tests |
+| `npm run build` | Production build |
+| `npm run preview` | Preview the build |
 
-## 🚀 Project Structure
+CI (`.github/workflows/ci.yml`) runs the check, tests and build on every pull request.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Deployment
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+Vercel builds the site from `main`. Set these environment variables in the Vercel project:
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+- `GOOGLE_GENERATIVE_AI_API_KEY`: required for the chat
+- `GEMINI_MODEL`: optional, defaults to `gemini-3.5-flash-lite`
+- `GEMINI_BACKUP_MODEL`: optional, used for retries, defaults to `gemini-3.6-flash`
+- `SITE_URL`: the public URL, for canonical links, the sitemap and social cards
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+A scheduled workflow triggers a rebuild every 6 hours to keep the GitHub activity current
+(needs the `VERCEL_DEPLOY_HOOK` repository secret).

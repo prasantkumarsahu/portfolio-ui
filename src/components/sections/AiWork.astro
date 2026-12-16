@@ -5,15 +5,23 @@ import Container from "../ui/Container.astro";
 import SectionHeader from "../ui/SectionHeader.astro";
 
 const icons = { workflow: Workflow, cpu: Cpu, database: Database, plug: Plug };
+
+interface Props {
+    /** The section is the whole page: its title becomes the h1 */
+    page?: boolean;
+}
+
+const { page = false } = Astro.props;
 ---
 
-<section id="ai" aria-labelledby="ai-title" class="border-t border-line">
+<section id="ai" aria-labelledby="ai-title" class:list={[!page && "border-t border-line"]}>
     <Container class="flex flex-col gap-10 py-16 lg:py-22">
         <SectionHeader
             index="04"
             eyebrow="Beyond the application"
             title="AI and intelligent systems"
             description="Generative AI I build into enterprise document workflows at IBM."
+            level={page ? 1 : 2}
             headingId="ai-title"
         />
 

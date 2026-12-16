@@ -1,7 +1,9 @@
 import type { APIRoute } from "astro";
+import { navPages } from "../data/site";
+import { projects } from "../data/projects";
 
-// Indexable pages; extend when new routes are added
-const pages = ["/"];
+// Indexable pages: home, the main navigation and one page per project
+const pages = ["/", ...navPages.map((page) => page.href), ...projects.map((project) => `/projects/${project.slug}`)];
 
 export const GET: APIRoute = ({ site }) => {
     // A sitemap needs absolute URLs, so it stays empty until SITE_URL is set

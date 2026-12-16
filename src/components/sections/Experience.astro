@@ -5,15 +5,23 @@ import { availability } from "../../data/site";
 import Container from "../ui/Container.astro";
 import SectionHeader from "../ui/SectionHeader.astro";
 import Tag from "../ui/Tag.astro";
+
+interface Props {
+    /** The section is the whole page: its title becomes the h1 */
+    page?: boolean;
+}
+
+const { page = false } = Astro.props;
 ---
 
-<section id="experience" aria-labelledby="experience-title" class="border-t border-line">
+<section id="experience" aria-labelledby="experience-title" class:list={[!page && "border-t border-line"]}>
     <Container class="flex flex-col gap-10 py-16 lg:py-22">
         <SectionHeader
             index="02"
             eyebrow="Experience"
             title="A steady path in software."
             description="Three years of Java and React across fintech, HR tech and automotive, now at IBM."
+            level={page ? 1 : 2}
             headingId="experience-title"
         />
 

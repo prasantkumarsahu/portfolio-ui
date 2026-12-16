@@ -1,5 +1,5 @@
-// Page-wide interaction motion: scroll reveal, header scroll state, active nav link
-// and the card spotlight. Styles live in global.css.
+// Page-wide interaction motion: scroll reveal, header scroll state and the card
+// spotlight. Styles live in global.css.
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -36,48 +36,6 @@ function initHeader() {
     window.addEventListener("scroll", update, { passive: true });
 }
 
-function initScrollSpy() {
-    const links = new Map<string, HTMLAnchorElement[]>();
-    document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]").forEach((link) => {
-        const id = link.hash.slice(1);
-        links.set(id, [...(links.get(id) ?? []), link]);
-    });
-
-    const sections = [...links.keys()]
-        .map((id) => document.getElementById(id))
-        .filter((section): section is HTMLElement => section !== null);
-    if (!sections.length) return;
-
-    const setActive = (id: string | null) => {
-        links.forEach((group, key) =>
-            group.forEach((link) =>
-                key === id ? link.setAttribute("aria-current", "true") : link.removeAttribute("aria-current"),
-            ),
-        );
-    };
-
-    // A section counts as current while it crosses a band near the top of the viewport
-    const observer = new IntersectionObserver(
-        (entries) => {
-            for (const entry of entries) {
-                if (entry.isIntersecting) setActive(entry.target.id);
-            }
-        },
-        { rootMargin: "-30% 0px -60% 0px" },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-
-    // Clear the highlight when scrolled back above the first section
-    window.addEventListener(
-        "scroll",
-        () => {
-            if (sections[0].getBoundingClientRect().top > window.innerHeight * 0.3) setActive(null);
-        },
-        { passive: true },
-    );
-}
-
 function initSpotlight() {
     if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
@@ -108,5 +66,4 @@ export function staggerIn(elements: Iterable<Element>, step = 50) {
 
 initReveal();
 initHeader();
-initScrollSpy();
 initSpotlight();

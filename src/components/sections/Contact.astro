@@ -4,22 +4,34 @@ import { availability, contactChannels, site } from "../../data/site";
 import BrandIcon from "../ui/BrandIcon.astro";
 import Container from "../ui/Container.astro";
 import Eyebrow from "../ui/Eyebrow.astro";
+
+interface Props {
+    /** The section is the whole page: its title becomes the h1 */
+    page?: boolean;
+}
+
+const { page = false } = Astro.props;
+const Heading = page ? "h1" : "h2";
 ---
 
-<section id="contact" aria-labelledby="contact-title" class="border-t border-line">
+<section id="contact" aria-labelledby="contact-title" class:list={[!page && "border-t border-line"]}>
     <Container
         class="flex flex-col gap-12 pt-16 pb-12 lg:flex-row lg:justify-between lg:pt-22 lg:pb-16"
     >
         <div class="flex max-w-156 flex-col gap-6" data-reveal>
             <Eyebrow>06 / Contact</Eyebrow>
-            <h2
+            <Heading
                 id="contact-title"
                 class="text-[36px] font-medium leading-[1.12] text-ink sm:text-5xl"
             >
                 Let’s build something together
-            </h2>
+            </Heading>
             <p class="text-[17px] leading-[1.65] text-muted">
                 Have a system to build or a problem to untangle? Let’s start a conversation.
+            </p>
+            <p class="text-sm text-muted">
+                Quick question first?
+                <a href="/contact" data-chat-open aria-haspopup="dialog" class="text-accent-ink hover:underline">Ask the AI assistant about me</a>.
             </p>
             <p class="flex items-start gap-2.5 text-sm leading-[1.6] text-ink">
                 <span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden="true"></span>

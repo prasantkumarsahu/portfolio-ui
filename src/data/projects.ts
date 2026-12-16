@@ -19,6 +19,8 @@ export type Project = {
     /** Source code, linked under the main link when `href` is a project website */
     repo?: string;
     preview: ProjectPreview;
+    /** Employer, matching a role in experience.ts, for client work done in that role */
+    company?: string;
     /** Spans the full grid width with a side-by-side layout */
     featured?: boolean;
 };
@@ -37,6 +39,7 @@ export const projects: Project[] = [
         highlight: "GenAI retrieval over engineering documents",
         context: "IBM · Mercedes-Benz (MBRDI)",
         preview: "document",
+        company: "IBM",
     },
     {
         slug: "deltadmu",
@@ -49,6 +52,7 @@ export const projects: Project[] = [
         highlight: "Automated Delta calculations",
         context: "IBM · Mercedes-Benz (MBRDI)",
         preview: "assembly",
+        company: "IBM",
     },
     {
         slug: "glow-networks",
@@ -61,6 +65,7 @@ export const projects: Project[] = [
         highlight: "Event-driven microservices with Kafka",
         context: "Altruist Technologies",
         preview: "people",
+        company: "Altruist Technologies",
     },
     {
         slug: "nadi",
@@ -73,6 +78,7 @@ export const projects: Project[] = [
         highlight: "Reporting APIs and third-party integrations",
         context: "Envotions · Daappa",
         preview: "reporting",
+        company: "Envotions Technology Services",
     },
     {
         slug: "docmind",
@@ -119,3 +125,7 @@ export const projects: Project[] = [
         featured: true,
     },
 ];
+
+/** Shown on the home page: the featured project first, then a selection */
+const homeSlugs = ["kalinga-lang", "dpv", "docmind"];
+export const homeProjects = homeSlugs.map((slug) => projects.find((project) => project.slug === slug)!);

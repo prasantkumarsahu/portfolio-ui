@@ -39,11 +39,12 @@ export const availability = {
         : "Available to join immediately.",
 };
 
-export const navSections = [
-    { name: "Projects", id: "projects" },
-    { name: "Experience", id: "experience" },
-    { name: "Skills", id: "skills" },
-    { name: "Contact", id: "contact" },
+/** Pages in the main navigation; a link is current on its page and any page below it */
+export const navPages = [
+    { name: "Projects", href: "/projects" },
+    { name: "Experience", href: "/experience" },
+    { name: "Skills", href: "/skills" },
+    { name: "Contact", href: "/contact" },
 ] as const;
 
 /** Sites of their own, linked after the sections (they open in a new tab) */

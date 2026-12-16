@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight, Globe } from "@lucide/astro";
+import { ArrowRight, ArrowUpRight, Globe } from "@lucide/astro";
 import type { Project } from "../../data/projects";
 import BrandIcon from "../ui/BrandIcon.astro";
 import Tag from "../ui/Tag.astro";
@@ -36,19 +36,20 @@ const onGitHub = project.href?.startsWith("https://github.com/") ?? false;
     <div class="flex flex-1 flex-col gap-4 p-4 sm:p-6">
         <div class="flex items-center justify-between text-[10px] uppercase">
             <span class="text-muted">{project.category}</span>
-            {project.href && (
-                <span
-                    class="flex items-center gap-1 text-accent-ink opacity-0 transition-opacity group-hover:opacity-100"
-                    aria-hidden="true"
-                >
-                    Open <ArrowUpRight size={10} />
-                </span>
-            )}
+            <span
+                class="flex items-center gap-1 text-accent-ink opacity-0 transition-opacity group-hover:opacity-100"
+                aria-hidden="true"
+            >
+                Details <ArrowRight size={10} />
+            </span>
         </div>
 
         <div class="flex flex-col gap-3">
             <h3 class="text-xl font-medium leading-snug text-ink sm:text-[22px]">
-                {project.title}
+                <!-- Stretched link: the whole card opens the project's page -->
+                <a href={`/projects/${project.slug}`} class="after:absolute after:inset-0 after:rounded-xl">
+                    {project.title}
+                </a>
             </h3>
             <p class="text-base leading-[1.65] text-muted">{project.summary}</p>
         </div>
@@ -65,7 +66,7 @@ const onGitHub = project.href?.startsWith("https://github.com/") ?? false;
         {project.href && (
         <a
             href={project.href}
-            class="flex items-center justify-between border-t border-line pt-4 text-sm text-accent-ink after:absolute after:inset-0 after:rounded-xl hover:underline"
+            class="relative z-10 flex items-center justify-between border-t border-line pt-4 text-sm text-accent-ink hover:underline"
             {...(external && { target: "_blank", rel: "noopener noreferrer" })}
         >
             <span class="flex items-center gap-2">

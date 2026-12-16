@@ -288,6 +288,44 @@
         }
     }
 
+    /* "Ask about me" chat slides in from the right */
+    @media (prefers-reduced-motion: no-preference) {
+        .chat-sheet,
+        .chat-sheet::backdrop {
+            transition:
+                opacity 0.3s var(--ease-out-soft),
+                translate 0.35s var(--ease-out-soft),
+                overlay 0.35s allow-discrete,
+                display 0.35s allow-discrete;
+        }
+
+        .chat-sheet {
+            translate: 100% 0;
+        }
+
+        .chat-sheet::backdrop {
+            opacity: 0;
+        }
+
+        .chat-sheet[open] {
+            translate: 0 0;
+        }
+
+        .chat-sheet[open]::backdrop {
+            opacity: 1;
+        }
+
+        @starting-style {
+            .chat-sheet[open] {
+                translate: 100% 0;
+            }
+
+            .chat-sheet[open]::backdrop {
+                opacity: 0;
+            }
+        }
+    }
+
     /* Page behind an open dialog doesn't scroll */
     html:has(dialog[open]) {
         overflow: hidden;
