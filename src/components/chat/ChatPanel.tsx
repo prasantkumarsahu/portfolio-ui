@@ -1,3 +1,5 @@
+"use client";
+
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
 import { ArrowUp, Mail, RotateCcw, Sparkles, Square, X } from "lucide-react";
@@ -5,6 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, 
 import { contactChannels, site } from "../../data/site";
 import { CHAT_LIMITS } from "../../lib/chat/limits";
 import { onChatOpen } from "../../lib/chat/launcher";
+import { API_URL } from "../../lib/api";
 import { ChatMarkdown } from "./ChatMarkdown";
 import { loadMessages, saveMessages } from "./storage";
 
@@ -29,7 +32,7 @@ export default function ChatPanel() {
     const endRef = useRef<HTMLDivElement>(null);
     const [input, setInput] = useState("");
 
-    const transport = useMemo(() => new DefaultChatTransport({ api: "/api/chat" }), []);
+    const transport = useMemo(() => new DefaultChatTransport({ api: `${API_URL}/chat` }), []);
     const initialMessages = useMemo(loadMessages, []);
     const { messages, sendMessage, status, stop, error, clearError, setMessages, regenerate } = useChat({
         transport,

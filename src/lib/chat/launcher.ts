@@ -3,7 +3,7 @@
  *
  * Elements with [data-chat-open] open the panel (optionally asking [data-chat-question]).
  * They are links to /contact, so they still work before scripts load or without JS. The
- * panel is a React island that may hydrate after a click, so the request is also kept on
+ * panel is a client component that may hydrate after a click, so the request is also kept on
  * `window` for the panel to pick up when it mounts.
  */
 export type ChatOpenRequest = { question?: string };
@@ -34,12 +34,16 @@ export function onChatOpen(onOpen: (request: ChatOpenRequest) => void): () => vo
     return () => window.removeEventListener(CHAT_OPEN_EVENT, take);
 }
 
-export function bindChatTriggers(root: ParentNode = document) {
-    root.addEventListener("click", (event) => {
+/** Opens the panel from [data-chat-open] clicks anywhere under `root`. Returns a cleanup. */
+export function bindChatTriggers(root: ParentNode = document): () => void {
+    const onClick = (event: Event) => {
         const mouse = event as MouseEvent;
         const trigger = (event.target as Element | null)?.closest<HTMLElement>("[data-chat-open]");
         if (!trigger || mouse.metaKey || mouse.ctrlKey || mouse.shiftKey || mouse.button !== 0) return;
         event.preventDefault();
         openChat({ question: trigger.dataset.chatQuestion });
-    });
+    };
+    // Capture phase: runs before next/link's handler, which then sees the click is handled
+    root.addEventListener("click", onClick, true);
+    return () => root.removeEventListener("click", onClick, true);
 }
