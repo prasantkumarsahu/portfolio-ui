@@ -22,12 +22,20 @@ answers visitors' questions from the portfolio's own content.
 | `/experience` | Roles and certifications |
 | `/skills` | Skills and the AI work used in production |
 | `/contact` | Contact details and availability |
+| `/blog` | Blog posts, newest first |
+| `/blog/[slug]` | One page per post in `src/content/blog/` |
+| `/rss.xml` | RSS feed of published posts |
 
 ## Content
 
 Everything on the site lives in `src/data/`: `site.ts` (name, availability, contact),
 `projects.ts`, `experience.ts`, `skills.ts` and `ai.ts`. The chatbot's knowledge is built
 from the same files (`src/lib/chat/instructions.ts`), so editing the data updates both.
+
+Blog posts are Markdown files in `src/content/blog/`; the file name is the URL. Each starts
+with front matter (`title`, `description`, `pubDate`, optional `updatedDate` and `tags`).
+Set `draft: true` to keep a post out of the built site, feed and sitemap; drafts still show
+in `npm run dev`, marked as drafts.
 
 ## "Ask about me" chatbot
 
@@ -83,7 +91,7 @@ Vercel builds the site from `main`. Set these environment variables in the Verce
 - `GOOGLE_GENERATIVE_AI_API_KEY`: required for the chat
 - `GEMINI_MODEL`: optional, defaults to `gemini-3.5-flash-lite`
 - `GEMINI_BACKUP_MODEL`: optional, used for retries, defaults to `gemini-3.6-flash`
-- `SITE_URL`: the public URL, for canonical links, the sitemap and social cards
+- `SITE_URL`: the public URL, for canonical links, the sitemap, the RSS feed and social cards (on Vercel it falls back to the production domain)
 
 A scheduled workflow triggers a rebuild every 6 hours to keep the GitHub activity current
 (needs the `VERCEL_DEPLOY_HOOK` repository secret).

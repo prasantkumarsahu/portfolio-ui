@@ -1,11 +1,18 @@
 import type { APIRoute } from "astro";
 import { navPages } from "../data/site";
 import { projects } from "../data/projects";
+import { getPosts } from "../lib/blog";
 
-// Indexable pages: home, the main navigation and one page per project
-const pages = ["/", ...navPages.map((page) => page.href), ...projects.map((project) => `/projects/${project.slug}`)];
+export const GET: APIRoute = async ({ site }) => {
+    // Indexable pages: home, the main navigation, one page per project and per published post
+    const posts = await getPosts();
+    const pages = [
+        "/",
+        ...navPages.map((page) => page.href),
+        ...projects.map((project) => `/projects/${project.slug}`),
+        ...posts.map((post) => `/blog/${post.id}`),
+    ];
 
-export const GET: APIRoute = ({ site }) => {
     // A sitemap needs absolute URLs, so it stays empty until SITE_URL is set
     const urls = site
         ? pages.map(

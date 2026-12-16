@@ -7,12 +7,14 @@ import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
 
 // Public URL of the deployed site (e.g. https://yourname.dev), set in .env or the host's
-// environment. Canonical URLs, the sitemap and absolute social-card URLs need it.
-const { SITE_URL } = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
+// environment. Canonical URLs, the sitemap, the RSS feed and absolute social-card URLs need
+// it. On Vercel it falls back to the project's production domain, which Vercel sets at build.
+const { SITE_URL, VERCEL_PROJECT_PRODUCTION_URL } = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
+const siteUrl = SITE_URL || (VERCEL_PROJECT_PRODUCTION_URL && `https://${VERCEL_PROJECT_PRODUCTION_URL}`);
 
 // https://astro.build/config
 export default defineConfig({
-  site: SITE_URL || undefined,
+  site: siteUrl || undefined,
   trailingSlash: 'ignore',
   // Pages are prerendered; only routes with `prerender = false` (the chat API) run as
   // Vercel Functions.
