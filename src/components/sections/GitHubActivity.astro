@@ -50,15 +50,23 @@ const stats = [
     { label: "Longest streak", value: days(data.longestStreak) },
     ...(data.publicRepos !== null ? [{ label: "Public repos", value: data.publicRepos }] : []),
 ];
+
+interface Props {
+    /** The section is the whole page: its title becomes the h1 */
+    page?: boolean;
+}
+
+const { page = false } = Astro.props;
 ---
 
-<section id="github" aria-labelledby="github-title" class="border-t border-line">
+<section id="github" aria-labelledby="github-title" class:list={[!page && "border-t border-line"]}>
     <Container class="flex flex-col gap-10 py-16 lg:py-22">
         <SectionHeader
             index="05"
             eyebrow="Open source"
             title="Building in public."
             description="Contributions and recent activity from GitHub, refreshed every day."
+            level={page ? 1 : 2}
             headingId="github-title"
         />
 

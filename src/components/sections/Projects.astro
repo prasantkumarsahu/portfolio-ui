@@ -1,8 +1,22 @@
 ---
-import { projectFilters, projects } from "../../data/projects";
+import { ArrowRight } from "@lucide/astro";
+import { homeProjects, projectFilters, projects } from "../../data/projects";
 import ProjectCard from "../projects/ProjectCard.astro";
+import Button from "../ui/Button.astro";
 import Container from "../ui/Container.astro";
 import SectionHeader from "../ui/SectionHeader.astro";
+
+interface Props {
+    /**
+     * page: every project with filters, titled as the page (h1).
+     * highlights: a few selected projects for the home page, linking to the rest.
+     */
+    variant?: "page" | "highlights";
+}
+
+const { variant = "page" } = Astro.props;
+const page = variant === "page";
+const shown = page ? projects : homeProjects;
 
 const filters = [{ label: "All projects", value: "all" }, ...projectFilters.map((f) => ({ label: f, value: f }))];
 
@@ -10,16 +24,18 @@ const chip =
     "inline-flex items-center rounded-md border px-2.5 py-1.5 text-xs leading-none cursor-pointer transition-[color,background-color,border-color,transform] duration-200";
 ---
 
-<section id="projects" aria-labelledby="projects-title" class="border-t border-line">
+<section id="projects" aria-labelledby="projects-title" class:list={[!page && "border-t border-line"]}>
     <Container class="flex flex-col gap-8 pt-12 pb-16 lg:pt-16 lg:pb-22">
         <SectionHeader
             index="01"
             eyebrow="Selected work"
             title="Systems, built end to end."
             description="Production systems for automotive, HR and private-equity clients, plus open-source AI tools and a programming language I built."
+            level={page ? 1 : 2}
             headingId="projects-title"
         />
 
+        {page && (
         <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects">
             {
                 filters.map((filter) => (
@@ -41,10 +57,18 @@ const chip =
                 {projects.length} projects
             </span>
         </div>
+        )}
 
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {projects.map((project, i) => <ProjectCard project={project} index={i} />)}
+            {shown.map((project, i) => <ProjectCard project={project} index={i} />)}
         </div>
+
+        {!page && (
+            <Button href="/projects" size="lg" class="self-start" data-reveal>
+                All {projects.length} projects
+                <ArrowRight size={16} class="transition-transform duration-300 group-hover/btn:translate-x-0.5" />
+            </Button>
+        )}
     </Container>
 </section>
 

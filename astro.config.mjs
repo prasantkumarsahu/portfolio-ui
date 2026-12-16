@@ -1,7 +1,9 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
 import { loadEnv } from 'vite';
 
+import react from '@astrojs/react';
+import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
 
 // Public URL of the deployed site (e.g. https://yourname.dev), set in .env or the host's
@@ -12,6 +14,18 @@ const { SITE_URL } = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd()
 export default defineConfig({
   site: SITE_URL || undefined,
   trailingSlash: 'ignore',
+  // Pages are prerendered; only routes with `prerender = false` (the chat API) run as
+  // Vercel Functions.
+  output: 'static',
+  adapter: vercel({ maxDuration: 30 }),
+  integrations: [react()],
+  env: {
+    schema: {
+      // Optional so the site still builds without it; the chat endpoint answers 503 instead.
+      OPENAI_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      OPENAI_MODEL: envField.string({ context: 'server', access: 'secret', default: 'gpt-5-nano' }),
+    },
+  },
   vite: {
     plugins: [tailwindcss()]
   }

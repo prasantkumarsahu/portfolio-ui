@@ -1,0 +1,12 @@
+---
+import Base from "../../layouts/Base.astro";
+import Projects from "../../components/sections/Projects.astro";
+import { site } from "../../data/site";
+---
+
+<Base
+	title={`Projects · ${site.name}`}
+	description={`Production systems for automotive, HR and private-equity clients, plus open-source AI tools and a programming language built by ${site.name}.`}
+>
+	<Projects variant="page" />
+</Base>
