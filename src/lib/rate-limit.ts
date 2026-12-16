@@ -2,9 +2,9 @@
  * Fixed-window rate limiter kept in memory.
  *
  * On Vercel each warm function instance keeps its own counts, so this is a best-effort
- * guard against bursts from one visitor, not a global quota. Put a hard spend limit on the
- * OpenAI project as the real ceiling; for a shared limit, swap this for a store such as
- * Upstash Redis behind the same `check` signature.
+ * guard against bursts from one visitor, not a global quota. The model provider's own
+ * quota (or spend limit) is the real ceiling; for a shared limit, swap this for a store
+ * such as Upstash Redis behind the same `check` signature.
  */
 export type RateLimitRule = { limit: number; windowMs: number };
 

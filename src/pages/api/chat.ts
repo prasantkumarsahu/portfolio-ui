@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
-import { OPENAI_API_KEY, OPENAI_MODEL } from "astro:env/server";
-import { createOpenAI } from "@ai-sdk/openai";
+import { GEMINI_MODEL, GOOGLE_GENERATIVE_AI_API_KEY } from "astro:env/server";
+import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { convertToModelMessages, createUIMessageStreamResponse, streamText, toUIMessageStream } from "ai";
 import { buildInstructions } from "../../lib/chat/instructions";
 import { CHAT_LIMITS } from "../../lib/chat/limits";
@@ -36,7 +36,7 @@ export const POST: APIRoute = async (context) => {
     const origin = request.headers.get("origin");
     if (origin && new URL(origin).host !== url.host) return text("Forbidden.", 403);
 
-    if (!OPENAI_API_KEY) {
+    if (!GOOGLE_GENERATIVE_AI_API_KEY) {
         return text("The chat isn't set up yet. Please use the contact page instead.", 503);
     }
 
@@ -63,16 +63,17 @@ export const POST: APIRoute = async (context) => {
         );
     }
 
-    const openai = createOpenAI({ apiKey: OPENAI_API_KEY });
+    const google = createGoogleGenerativeAI({ apiKey: GOOGLE_GENERATIVE_AI_API_KEY });
 
     const result = streamText({
-        model: openai(OPENAI_MODEL),
+        model: google(GEMINI_MODEL),
         instructions,
         messages: await convertToModelMessages(recentMessages(parsed.data.messages)),
         maxOutputTokens: CHAT_LIMITS.maxOutputTokens,
         abortSignal: request.signal,
         providerOptions: {
-            openai: { store: false, reasoningEffort: "low", textVerbosity: "low" },
+            // Short factual answers need little reasoning; keeps replies fast and within quota
+            google: { thinkingConfig: { thinkingLevel: "minimal" } },
         },
         onError: ({ error }) => console.error("[chat] model error", error),
     });

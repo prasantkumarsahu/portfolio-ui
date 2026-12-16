@@ -22,8 +22,8 @@ export default defineConfig({
   env: {
     schema: {
       // Optional so the site still builds without it; the chat endpoint answers 503 instead.
-      OPENAI_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
-      OPENAI_MODEL: envField.string({ context: 'server', access: 'secret', default: 'gpt-5-nano' }),
+      GOOGLE_GENERATIVE_AI_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      GEMINI_MODEL: envField.string({ context: 'server', access: 'secret', default: 'gemini-3.5-flash-lite' }),
     },
   },
   vite: {

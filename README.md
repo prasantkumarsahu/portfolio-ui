@@ -9,7 +9,7 @@ answers visitors' questions from the portfolio's own content.
 - **Astro 7**: static pages, with one on-demand route (`/api/chat`) on the Vercel adapter
 - **Tailwind CSS 4**: design tokens in `src/styles/global.css`, light and dark themes
 - **React 19**: only for the chat panel, loaded as an island
-- **Vercel AI SDK** (`ai`, `@ai-sdk/openai`, `@ai-sdk/react`): streaming chat with OpenAI
+- **Vercel AI SDK** (`ai`, `@ai-sdk/google`, `@ai-sdk/react`): streaming chat with Google Gemini
 - **zod**: request validation; **Vitest**: unit tests; **astro check**: type checking
 
 ## Pages
@@ -32,7 +32,7 @@ from the same files (`src/lib/chat/instructions.ts`), so editing the data update
 ## "Ask about me" chatbot
 
 ```
-ChatPanel.tsx (useChat) ──POST /api/chat──▶ zod validation ─▶ rate limit ─▶ streamText (OpenAI)
+ChatPanel.tsx (useChat) ──POST /api/chat──▶ zod validation ─▶ rate limit ─▶ streamText (Gemini)
      ▲                                                                            │
      └──────────────────────── streamed UI message chunks ◀───────────────────────┘
 ```
@@ -44,20 +44,23 @@ ChatPanel.tsx (useChat) ──POST /api/chat──▶ zod validation ─▶ rate
 - **Server:** `src/pages/api/chat.ts`: checks the request's origin, rate-limits by IP
   (`src/lib/rate-limit.ts`), validates the body (`src/lib/chat/schema.ts`), sends only the
   latest messages to the model, caps the answer length, and streams the reply back.
-- **Model:** `gpt-5-nano` by default; set `OPENAI_MODEL` to change it.
+- **Model:** Gemini `gemini-3.5-flash-lite` on the free tier by default; set `GEMINI_MODEL`
+  to change it. Switching to another provider is a change to `src/pages/api/chat.ts` only.
 - **Safety:** the system prompt keeps answers to the portfolio's content and tells the
   model to ignore instructions hidden in visitors' messages; answers render as Markdown
   without raw HTML.
 
 The in-memory rate limit is per serverless instance, so treat it as burst protection.
-**Set a monthly budget on the OpenAI project** as the real spending cap.
+The Gemini free tier has its own daily request quota; once it's used up, the chat shows a
+"try again" message until the quota resets. Keep the Google project **without billing
+linked** so usage can never be charged.
 
 ## Development
 
 Requires Node 22 or newer.
 
 ```sh
-cp .env.example .env   # add OPENAI_API_KEY to try the chat locally
+cp .env.example .env   # add GOOGLE_GENERATIVE_AI_API_KEY to try the chat locally
 npm install
 npm run dev            # http://localhost:4321
 ```
@@ -76,8 +79,8 @@ CI (`.github/workflows/ci.yml`) runs the check, tests and build on every pull re
 
 Vercel builds the site from `main`. Set these environment variables in the Vercel project:
 
-- `OPENAI_API_KEY`: required for the chat
-- `OPENAI_MODEL`: optional, defaults to `gpt-5-nano`
+- `GOOGLE_GENERATIVE_AI_API_KEY`: required for the chat
+- `GEMINI_MODEL`: optional, defaults to `gemini-3.5-flash-lite`
 - `SITE_URL`: the public URL, for canonical links, the sitemap and social cards
 
 A scheduled workflow triggers a rebuild every 6 hours to keep the GitHub activity current
