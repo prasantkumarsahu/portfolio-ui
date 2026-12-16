@@ -24,6 +24,8 @@ export default defineConfig({
       // Optional so the site still builds without it; the chat endpoint answers 503 instead.
       GOOGLE_GENERATIVE_AI_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
       GEMINI_MODEL: envField.string({ context: 'server', access: 'secret', default: 'gemini-3.5-flash-lite' }),
+      // Used for retries when the main model is overloaded (common on the free tier)
+      GEMINI_BACKUP_MODEL: envField.string({ context: 'server', access: 'secret', default: 'gemini-3.6-flash' }),
     },
   },
   vite: {

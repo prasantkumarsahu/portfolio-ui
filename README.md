@@ -45,7 +45,8 @@ ChatPanel.tsx (useChat) ──POST /api/chat──▶ zod validation ─▶ rate
   (`src/lib/rate-limit.ts`), validates the body (`src/lib/chat/schema.ts`), sends only the
   latest messages to the model, caps the answer length, and streams the reply back.
 - **Model:** Gemini `gemini-3.5-flash-lite` on the free tier by default; set `GEMINI_MODEL`
-  to change it. Switching to another provider is a change to `src/pages/api/chat.ts` only.
+  to change it. If Gemini is overloaded, before or partway through an answer, the request
+  is retried on `GEMINI_BACKUP_MODEL` (`gemini-3.6-flash` by default). Switching to another provider is a change to `src/pages/api/chat.ts` only.
 - **Safety:** the system prompt keeps answers to the portfolio's content and tells the
   model to ignore instructions hidden in visitors' messages; answers render as Markdown
   without raw HTML.
@@ -81,6 +82,7 @@ Vercel builds the site from `main`. Set these environment variables in the Verce
 
 - `GOOGLE_GENERATIVE_AI_API_KEY`: required for the chat
 - `GEMINI_MODEL`: optional, defaults to `gemini-3.5-flash-lite`
+- `GEMINI_BACKUP_MODEL`: optional, used for retries, defaults to `gemini-3.6-flash`
 - `SITE_URL`: the public URL, for canonical links, the sitemap and social cards
 
 A scheduled workflow triggers a rebuild every 6 hours to keep the GitHub activity current

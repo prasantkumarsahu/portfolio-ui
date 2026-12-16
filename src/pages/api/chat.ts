@@ -1,7 +1,8 @@
 import type { APIRoute } from "astro";
-import { GEMINI_MODEL, GOOGLE_GENERATIVE_AI_API_KEY } from "astro:env/server";
+import { GEMINI_BACKUP_MODEL, GEMINI_MODEL, GOOGLE_GENERATIVE_AI_API_KEY } from "astro:env/server";
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { convertToModelMessages, createUIMessageStreamResponse, streamText, toUIMessageStream } from "ai";
+import { withBackupOnRetry } from "../../lib/chat/fallback-model";
 import { buildInstructions } from "../../lib/chat/instructions";
 import { CHAT_LIMITS } from "../../lib/chat/limits";
 import { chatRequestSchema, recentMessages } from "../../lib/chat/schema";
@@ -66,11 +67,15 @@ export const POST: APIRoute = async (context) => {
     const google = createGoogleGenerativeAI({ apiKey: GOOGLE_GENERATIVE_AI_API_KEY });
 
     const result = streamText({
-        model: google(GEMINI_MODEL),
+        // Retries go to a second model: when the free tier says one is overloaded,
+        // asking it again usually fails too.
+        model: withBackupOnRetry(google(GEMINI_MODEL), google(GEMINI_BACKUP_MODEL)),
         instructions,
         messages: await convertToModelMessages(recentMessages(parsed.data.messages)),
         maxOutputTokens: CHAT_LIMITS.maxOutputTokens,
         abortSignal: request.signal,
+        maxRetries: 2, // errors before the answer starts
+        streamRetries: 1, // errors partway through; the client shows only the retried answer
         providerOptions: {
             // Short factual answers need little reasoning; keeps replies fast and within quota
             google: { thinkingConfig: { thinkingLevel: "minimal" } },

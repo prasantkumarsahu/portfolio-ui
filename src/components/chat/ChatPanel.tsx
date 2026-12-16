@@ -18,8 +18,10 @@ const suggestions = [
     `What is ${firstName}'s core tech stack?`,
 ];
 
+// When the server retries an answer that failed partway, the retry arrives as a new
+// text part after the cut-off one, so show only the latest.
 const textOf = (message: UIMessage) =>
-    message.parts.map((part) => (part.type === "text" ? part.text : "")).join("");
+    message.parts.findLast((part) => part.type === "text")?.text ?? "";
 
 export default function ChatPanel() {
     const dialogRef = useRef<HTMLDialogElement>(null);
